@@ -4,24 +4,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ---
 
-## Session Start — Load This Context
-
-At the start of every session, load context in this order:
-
-1. **Vault overview** — `C:\Users\harre\Obsidian_Vaults\01_Work_Projects_Vault\context\agent-onboarding.md`
-2. **Coding conventions** — `C:\Users\harre\Obsidian_Vaults\01_Work_Projects_Vault\context\conventions.md`
-3. **Tool references** — read the wiki pages for the sensors this repo wraps:
-   - `wiki/tools/google-earth-engine.md` (core API patterns and gotchas)
-   - `wiki/tools/sentinel-2-sr.md`, `wiki/tools/sentinel-2-cloud-probability.md`
-   - `wiki/tools/landsat-c2-sr.md`
-   - `wiki/tools/hls-hlsl30.md`, `wiki/tools/hls-hlss30.md`
-   - `wiki/tools/chirps.md`, `wiki/tools/dynamic-world.md`
-   - (all under `C:\Users\harre\Obsidian_Vaults\01_Work_Projects_Vault\`)
-4. **Decisions registry** — `C:\Users\harre\Obsidian_Vaults\01_Work_Projects_Vault\context\decisions-registry.md`
-5. **Tag cluster** — `C:\Users\harre\Obsidian_Vaults\01_Work_Projects_Vault\context\tags.md` (read the **Optical EO & Cloud Masking** section only)
-
----
-
 ## What This Repo Does
 
 `eetools` is a reusable Python library of Google Earth Engine utilities for environmental remote sensing. It wraps multi-sensor imagery (Sentinel-2 SR, Landsat 5/7/8/9 C2 L2 SR, NASA HLS L30/S30, MODIS (LAI/Fpar, MOD13Q1 NDVI/EVI, MCD64A1 burned area, MOD17A3HGF NPP, MOD44B VCF), NASA SMAP L4 soil moisture, CHIRPS precipitation, OpenLandMap SM2RAIN precipitation climatology, NASA Black Marble VIIRS VNP46A2 nighttime lights, ESA WorldCover, Sentinel-1 SAR GRD, OPERA DSWx, Dynamic World, Google Satellite Embedding V1, plus DEM/terrain, Hansen GFC, BII, and WDPA vector data) behind a consistent API: build cloud- and water-masked collections, append a harmonized set of spectral indices (NDVI, kNDVI, EVI, SAVI, NDWI, MNDWI, NDMI, NBR, NIRv, NDRE, Fpar), reduce over time, export to Drive or EE assets, and visualize results. It is installed as a dependency by downstream analysis projects/notebooks rather than run standalone.
@@ -165,22 +147,3 @@ Non-optical sensors deviate where appropriate: `sentinel1` (SAR backscatter) and
 - **`normalizedDifference` masks any negative-input pixel** and names its output `'nd'` (always `.rename(...)`). Use `.expression(...)` when negatives are valid.
 - **kNDVI:** the `tanh(NDVI²)` shortcut is a known oversimplification. Prefer a data-estimated σ — `calc_kndvi_est_sigma` (per-image, regional) or `calc_kndvi_temp_est_sigma` (per-pixel, temporal) — over the fixed-σ `SIGMA` constant for time-series work.
 - Server-side types (`ee.Number`, `ee.String`, `ee.Dictionary`) need `.getInfo()` to read into Python; primitives auto-wrap.
-
----
-
-## Write-back Protocol
-
-If you make a significant architectural decision during this session, create a stub in the vault's `raw/notes/` directory for the wiki agent to ingest:
-
-```markdown
----
-repo: gee_utils
-date: YYYY-MM-DD
-type: decision | observation | bug | gap
-decision: one-sentence description
-rationale: why
-affected_files: src/eetools/...
----
-```
-
-Path: `C:\Users\harre\Obsidian_Vaults\01_Work_Projects_Vault\raw\notes\`
