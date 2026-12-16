@@ -1,0 +1,37 @@
+# Conda alternative to `uv sync --all-extras`. Mirrors pyproject.toml (runtime,
+# `notebook` extra and `dev` group): update both when dependencies change.
+#
+#   conda env create -f environment.yml
+#   conda activate eetools
+name: eetools
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  # Runtime
+  - earthengine-api>=0.1.370
+  - google-cloud-storage>=2.0.0
+  - geopandas>=0.14.0
+  - shapely>=2.0.0
+  - pandas>=2.0.0
+  - numpy>=1.26.0
+  - matplotlib-base>=3.8.0
+  - seaborn-base>=0.13.0
+  - python-dotenv>=1.0.0
+  # Notebook extra
+  - geemap>=0.37.2
+  # Dev
+  - pytest>=8.0.0
+  - black>=24.0.0
+  - ruff>=0.4.0
+  - mypy>=1.10.0
+  - jupyterlab>=4.5.8
+  - ipykernel>=7.2.0
+  # eetools itself, editable
+  - pip:
+      - -e .
+# Ignore per-user pip installs, which would otherwise shadow this env's packages.
+variables:
+  PYTHONNOUSERSITE: "1"
